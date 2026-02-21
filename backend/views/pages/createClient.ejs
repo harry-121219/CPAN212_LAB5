@@ -1,0 +1,83 @@
+<section class="mb-3 d-flex gap-2">
+  <a class="btn btn-outline-secondary btn-sm" href="/clients">Back to Clients</a>
+  <a class="btn btn-outline-dark btn-sm" href="/">Home</a>
+</section>
+
+<div class="card shadow-sm">
+  <div class="card-header">
+    <h2 class="h5 mb-0">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="me-2 text-primary" viewBox="0 0 16 16">
+        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4z"/>
+        <path fill-rule="evenodd" d="M13.5 5a.5.5 0 0 1 .5.5V7h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V8h-1.5a.5.5 0 0 1 0-1H13V5.5a.5.5 0 0 1 .5-.5z"/>
+      </svg>
+      Add New Client
+    </h2>
+  </div>
+  <div class="card-body">
+
+    <% if (errors && errors.length > 0) { %>
+      <div class="alert alert-danger" role="alert">
+        <strong>Please fix the following errors:</strong>
+        <ul class="mb-0 mt-1">
+          <% errors.forEach(err => { %>
+            <li><%= err %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/clients" method="POST" novalidate>
+
+      <div class="mb-3">
+        <label for="fullName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+        <input
+          type="text"
+          class="form-control"
+          id="fullName"
+          name="fullName"
+          value="<%= formData.fullName || '' %>"
+          placeholder="e.g. Jane Smith"
+          required
+          autocomplete="name"
+        />
+        <div class="form-text">Minimum 2 characters.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          value="<%= formData.email || '' %>"
+          placeholder="e.g. jane.smith@example.com"
+          required
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="mb-4">
+        <label for="riskCategory" class="form-label fw-semibold">Risk Category <span class="text-danger">*</span></label>
+        <select class="form-select" id="riskCategory" name="riskCategory" required>
+          <option value="" disabled <%= !formData.riskCategory ? 'selected' : '' %>>— Select a category —</option>
+          <% riskCategories.forEach(cat => { %>
+            <option value="<%= cat %>" <%= formData.riskCategory === cat ? 'selected' : '' %>><%= cat %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="me-1" viewBox="0 0 16 16">
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+          </svg>
+          Create Client
+        </button>
+        <a href="/clients" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+
+    </form>
+  </div>
+</div>
